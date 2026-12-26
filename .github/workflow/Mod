@@ -203,7 +203,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.DeferredSpawnEgg;
+import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -279,13 +279,13 @@ public class ModItems {
 
     // spawn eggs
     public static final Supplier<? extends Item> RUBY_ZOMBIE_SPAWN_EGG = ITEMS.register("ruby_zombie_spawn_egg",
-            () -> new DeferredSpawnEgg(ModEntities.RUBY_ZOMBIE, 0xC81E32, 0x3A0A10, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.RUBY_ZOMBIE.get(), 0xC81E32, 0x3A0A10, new Item.Properties()));
     public static final Supplier<? extends Item> GEM_PIG_SPAWN_EGG = ITEMS.register("gem_pig_spawn_egg",
-            () -> new DeferredSpawnEgg(ModEntities.GEM_PIG, 0xF0A0B0, 0xC81E32, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.GEM_PIG.get(), 0xF0A0B0, 0xC81E32, new Item.Properties()));
     public static final Supplier<? extends Item> CRYSTAL_SPIDER_SPAWN_EGG = ITEMS.register("crystal_spider_spawn_egg",
-            () -> new DeferredSpawnEgg(ModEntities.CRYSTAL_SPIDER, 0x2850E6, 0x82B4FF, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.CRYSTAL_SPIDER.get(), 0x2850E6, 0x82B4FF, new Item.Properties()));
     public static final Supplier<? extends Item> STALKER_SPAWN_EGG = ITEMS.register("stalker_spawn_egg",
-            () -> new DeferredSpawnEgg(ModEntities.STALKER, 0x0E0A14, 0xFF4646, new Item.Properties()));
+            () -> new SpawnEggItem(ModEntities.STALKER.get(), 0x0E0A14, 0xFF4646, new Item.Properties()));
 }
 """)
 
@@ -439,11 +439,6 @@ public class RubyZombie extends Monster {
     }
 
     @Override
-    public boolean isSunBurnTick() {
-        return false;
-    }
-
-    @Override
     public int getExperienceReward() {
         return 7;
     }
@@ -559,10 +554,6 @@ public class Stalker extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 48.0D);
     }
 
-    @Override
-    public boolean isInvisibleTo(LivingEntity livingEntity) {
-        return livingEntity instanceof Player;
-    }
 }
 """)
 
