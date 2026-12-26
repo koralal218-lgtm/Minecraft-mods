@@ -15,36 +15,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack embedded mod sources
+        run: |
+          sed -n '/^          \/Td6/,/^          ZIPDATA$/p' build-0.2.0.yml \
+            | sed '1s/^          //' \
+            | sed '$d' \
+            | sed 's/^          //' \
+            | base64 -d > payload.tar.xz
+          tar xJf payload.tar.xz
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate mod sources and assets
+      - name: Generate textures and resources
         run: |
           python -m pip install pillow
-          python .github/workflow/Mod
+          python proj/gen_assets.py
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "8"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10.2"
+          gradle-version: "7.6.4"
 
       - name: Build jar
-        working-directory: .github/workflow/funstuff
+        working-directory: proj
         run: gradle build
 
       - uses: actions/upload-artifact@v4
         with:
-          name: funstuff-mod
-          path: .github/workflow/funstuff/build/libs/*.jar
+          name: twilightplus-jar
+          path: proj/build/libs/*.jar
 
       - uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: funstuff-build-${{ github.run_number }}
-          name: Fun Stuff build ${{ github.run_number }}
-          files: .github/workflow/funstuff/build/libs/*.jar
+          tag_name: build-${{ github.run_number }}
+          files: proj/build/libs/*.jar
