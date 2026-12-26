@@ -438,10 +438,6 @@ public class RubyZombie extends Monster {
         return super.doHurtTarget(target);
     }
 
-    @Override
-    public int getExperienceReward() {
-        return 7;
-    }
 }
 """)
 
